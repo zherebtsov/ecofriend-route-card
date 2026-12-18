@@ -142,7 +142,7 @@ function drawRule(page: PDFPage, top: number, color: RGB, thickness = 0.55) {
 
 export async function makePdf(orders: Order[]): Promise<Uint8Array> {
   const [{ PDFDocument, rgb }, { default: fontkit }, response, boldResponse] = await Promise.all([
-    import('pdf-lib'), import('@pdf-lib/fontkit'), fetch('/fonts/OpenSans-Regular.ttf'), fetch('/fonts/OpenSans-Bold.ttf'),
+    import('pdf-lib'), import('@pdf-lib/fontkit'), fetch('./fonts/OpenSans-Regular.ttf'), fetch('./fonts/OpenSans-Bold.ttf'),
   ]);
   if (!response.ok || !boldResponse.ok) throw new Error('Не удалось загрузить шрифт для PDF. Попробуйте ещё раз.');
   const pdf = await PDFDocument.create();

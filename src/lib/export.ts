@@ -43,7 +43,7 @@ export function makeOfflineHtml(batch: Batch, orders: Order[], fontDataUrl?: str
 
 // Embed the same font so downloaded checklists remain self-contained offline.
 export async function makeOfflineHtmlWithFont(batch: Batch, orders: Order[]) {
-  const response = await fetch('/fonts/OpenSans.ttf');
+  const response = await fetch('./fonts/OpenSans.ttf');
   if (!response.ok) throw new Error('Не удалось загрузить шрифт для карточек. Попробуйте ещё раз.');
   const blob = await response.blob();
   const dataUrl = await new Promise<string>((resolve, reject) => {

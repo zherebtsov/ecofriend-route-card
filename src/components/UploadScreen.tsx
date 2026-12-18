@@ -13,7 +13,7 @@ export function TableHelp() {
       <div><dt>F4</dt><dd><b>Количество в штуках</b><span>На пересечении строки заказчика и столбца артикула укажите, сколько штук он заказал. Если товар не заказывали, оставьте ячейку пустой или поставьте 0.</span></dd></div>
     </dl>
     <p className="guide-note">В примере ниже ООО «Демо Пак» (A4) заказало 500 штук товара ДЕМО-001 (F1). Поэтому в <b>F4</b> стоит <b>500</b>.</p>
-    <figure className="spreadsheet-example"><div className="sheet-image-scroll" tabIndex={0} role="region" aria-label="Пример структуры Excel, можно прокрутить по горизонтали"><img src="/table-structure.svg" width="1440" height="430" alt="Схема Excel: артикулы ДЕМО-001, ДЕМО-002 и ДЕМО-003 в F1–H1, описания во второй строке; с четвёртой строки вымышленные заказчики, адреса и количества." /></div><figcaption>Пример структуры таблицы. Все имена, компании, адреса и артикулы вымышлены.<span className="sheet-scroll-hint">Прокрутите таблицу по горизонтали, чтобы увидеть все столбцы.</span></figcaption></figure>
+    <figure className="spreadsheet-example"><div className="sheet-image-scroll" tabIndex={0} role="region" aria-label="Пример структуры Excel, можно прокрутить по горизонтали"><img src="./table-structure.svg" width="1440" height="430" alt="Схема Excel: артикулы ДЕМО-001, ДЕМО-002 и ДЕМО-003 в F1–H1, описания во второй строке; с четвёртой строки вымышленные заказчики, адреса и количества." /></div><figcaption>Пример структуры таблицы. Все имена, компании, адреса и артикулы вымышлены.<span className="sheet-scroll-hint">Прокрутите таблицу по горизонтали, чтобы увидеть все столбцы.</span></figcaption></figure>
   </section>;
 }
 
