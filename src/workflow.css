@@ -1,0 +1,111 @@
+/* Shared progress and the simplified upload page. */
+.workflow-progress{width:100%;max-width:1400px;margin:12px auto 0;padding:0 24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:28px;max-width:none}
+.steps li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;white-space:normal;font-size:14px;line-height:1.55;min-width:0}
+.steps li:not(:last-child)::after{position:absolute;top:17px;left:48px;right:0;margin:0;min-width:0}
+.steps li.done{color:#607456}.done .step-number{background:#e4ebdd;border-color:#e4ebdd;color:#315b43}
+.steps li.active{color:var(--forest)}
+.upload-main .intro h1{max-width:960px;margin:0 auto;font-size:40px;line-height:1.25;letter-spacing:-1.3px}
+.upload-main .steps{margin:32px 0}
+.upload-layout{display:block}
+.upload-panel .drop-zone{min-height:290px}
+.upload-panel .privacy-line{justify-content:center}
+.table-guide{background:white;border:1px solid #e8ece3;border-radius:17px;padding:28px;margin-top:24px}
+.table-guide h2{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.guide-intro{font-size:14px;line-height:1.85;color:var(--muted);max-width:1000px;margin-top:12px}
+.guide-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;margin:28px 0}
+.guide-columns>div{display:flex;align-items:flex-start;gap:14px}
+.guide-columns dt{flex-shrink:0;min-width:54px;padding:7px 8px;text-align:center;border-radius:8px;background:#edf2e5;color:var(--forest);font-size:13px;font-weight:750}
+.guide-columns dd{margin:0;min-width:0;font-size:13px;line-height:1.8}
+.guide-columns b{display:block;font-size:14px;margin-bottom:3px}
+.guide-columns dd span{color:var(--muted)}
+.guide-note{font-size:13px;line-height:1.8;color:var(--muted);border-top:1px solid var(--border);padding-top:20px}
+.spreadsheet-example{margin:24px 0 0}
+.sheet-image-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:11px;background:#fff;overscroll-behavior-x:contain}
+.sheet-image-scroll img{display:block;width:100%;min-width:1080px;height:auto}
+.spreadsheet-example figcaption{font-size:12px;line-height:1.8;color:var(--muted);margin-top:12px}
+.sheet-scroll-hint{display:none}
+.steps.steps-compact{gap:12px;margin:22px 0 24px}
+.steps.steps-compact li{font-size:10px;gap:9px}
+.steps-compact .step-number{width:29px;height:29px;font-size:12px}
+.steps.steps-compact li:not(:last-child)::after{top:14px;left:39px}
+@media(min-width:1200px){.steps li{font-size:16px}.steps li:not(:last-child)::after{top:21px;left:56px}.upload-main .intro h1{font-size:44px}.workflow-progress .steps{margin:20px 0 10px}}
+@media(max-width:640px){
+  .header-inner{height:auto;min-height:94px;padding:17px 0;align-items:center;gap:10px}
+  .brand-group{flex-direction:column;align-items:flex-start;gap:5px}
+  .brand-context{display:block;font-size:11px;color:var(--muted);letter-spacing:0}
+  .upload-main .intro h1{font-size:30px;line-height:1.25;letter-spacing:-.9px;max-width:360px;margin-left:0}
+  .steps{gap:12px}.steps li{font-size:11px;gap:9px;padding-right:0}
+  .steps li>span:last-child{max-width:none}.steps li:not(:last-child)::after{top:14px;left:39px;right:0}
+  .upload-main .steps{margin:26px 0}
+  .workflow-progress{padding:0 18px;margin:8px auto 0}.workflow-progress .steps{margin:10px 0 12px}
+  .upload-panel .drop-zone{min-height:285px}.upload-panel .privacy-line{justify-content:flex-start;max-width:none}
+  .table-guide{padding:22px 18px;margin-top:20px;border-radius:14px}
+  .table-guide h2{font-size:21px}.guide-intro{font-size:13px;line-height:1.85}
+  .guide-columns{grid-template-columns:1fr;gap:21px;margin:25px 0}.guide-columns>div{gap:12px}
+  .guide-columns dt{min-width:48px;font-size:12px}.guide-columns b{font-size:14px}.guide-columns dd{font-size:13px}
+  .guide-note{font-size:12px}.spreadsheet-example figcaption{font-size:11px}.sheet-scroll-hint{display:block;margin-top:5px}
+}
+
+/* Keep each numbered step and its caption centered, including on phones. */
+.steps{--step-gap:28px;--step-offset:26px}
+.steps li{align-items:center;text-align:center}
+.steps li:not(:last-child)::after{left:calc(50% + var(--step-offset));right:auto;width:calc(100% + var(--step-gap) - var(--step-offset) - var(--step-offset))}
+.steps.steps-compact{--step-gap:12px;--step-offset:22px}
+.steps.steps-compact li:not(:last-child)::after{left:calc(50% + var(--step-offset));right:auto}
+@media(min-width:1200px){.steps{--step-offset:30px}}
+@media(max-width:640px){.steps{--step-gap:12px;--step-offset:22px}}
+
+.step-link{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:center;line-height:inherit}
+.step-link:hover>span:last-child{text-decoration:underline;text-underline-offset:4px}
+.steps li:not(:last-child)::after{pointer-events:none}
+.source-summary.source-bar{display:block;padding:20px}
+.source-summary .source-file b{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.source-summary-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:17px;padding-top:16px;border-top:1px solid var(--border)}
+.source-summary-meta>span{display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.6;color:var(--muted)}
+.source-summary-meta .recognition{color:#56794a}
+.source-summary-meta .has-errors{color:#a75337}
+.source-summary-meta .has-warnings{color:#99702b}
+.import-review{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-top:16px}
+.import-review h2{font-size:18px;font-weight:750;line-height:1.4}
+.import-review-description{font-size:12px;line-height:1.8;color:var(--muted);margin:8px 0 16px}
+.import-review .import-issue{padding:14px 16px}
+.import-review .import-issue>div{min-width:0}
+.import-review .import-issue p{overflow-wrap:anywhere}
+.orders-toolbar .search-field{flex:1}
+.orders-download{display:grid;justify-items:center;gap:12px;margin:26px 0 8px}
+.orders-download .button{width:100%;min-height:62px;font-size:18px;font-weight:700;gap:12px;white-space:normal}
+.orders-download-note{color:var(--muted);font-size:13px;text-align:center}
+.orders-download .error-message{margin:0}
+.orders-grid{align-items:start}
+.orders-grid.as-list{grid-template-columns:1fr}
+.detail-checklist{margin-top:16px}
+.detail-checklist .detail-section-label{margin-top:0;padding-top:0;border-top:0}
+.order-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px 14px;margin-top:14px}
+.order-filter{min-width:0;padding:14px;border:1px solid var(--border);border-radius:12px;background:white}
+.order-filter-label{margin-bottom:10px;font-size:13px;font-weight:700}
+.order-filter-chips{display:flex;flex-wrap:wrap;align-content:start;gap:7px;max-height:10rem;padding:4px;margin:-4px;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9cad96 transparent}
+.order-filter-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:36px;padding:6px 11px;border:1px solid var(--border);border-radius:16px;background:#f8faf5;color:var(--ink);font-size:12px;line-height:1.55;text-align:left}
+.order-filter-chip span{min-width:0;overflow-wrap:anywhere}
+.order-filter-chip:hover{background:#edf2e8;border-color:#bac9b1}
+.order-filter-chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:white}
+.order-filter-empty{font-size:12px;color:var(--muted)}
+.clear-order-filters{grid-column:1/-1;justify-self:start;min-height:36px;padding:6px 0;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){
+  .step-link{gap:9px}
+  .source-summary.source-bar{padding:16px}
+  .source-summary .source-file b{font-size:13px}
+  .source-summary-meta{gap:11px 16px;margin-top:14px;padding-top:13px}
+  .source-summary-meta>span{font-size:12px;white-space:normal}
+  .source-summary-meta svg{width:16px;height:16px}
+  .import-review{padding:17px 15px}
+  .import-review h2{font-size:17px}
+  .import-review-description{font-size:12px}
+  .import-review .import-issue{padding:13px 12px}
+  .import-review .import-issue b,.import-review .import-issue p{font-size:12px}
+  .order-filters{grid-template-columns:minmax(0,1fr);gap:10px}
+  .order-filter-chips{max-height:8.5rem}
+  .order-filter-chip{min-height:44px}
+  .orders-download .button{min-height:56px;font-size:16px;padding-inline:12px;gap:8px}
+}
+.source-summary-meta .pdf-count{color:var(--forest);font-weight:700}
